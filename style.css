@@ -1,0 +1,276 @@
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: #bd91cb;
+}
+.marca {
+    display: flex;
+    color: #2c3e50;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+/* Contenedor general que divide la pantalla en dos */
+.contenedor-principal {
+    background-color: #333e4a;
+    display: flex;
+    gap: 20px;
+    margin-top: 20px;
+}
+/* Columna de la izquierda (Filtros) */
+.columna-filtro {
+    flex: 1; /* Ocupa un espacio menor fijo o proporcional */
+    max-width: 200px;
+    background-color: #709f7a;
+    padding-top: 5px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+.caja-categoria {
+    border: 1px solid #ccc;
+    padding: 5px;
+    padding-top: 5px;
+    border-radius: 5px;
+    text-align: center;
+    background-color: #e0e0e0;
+}
+/* Columna de la derecha (Lista de productos en fila/columna) */
+.columna-productos {
+    flex: 3; /* Ocupa el resto del espacio disponible */
+    display: flex;
+    flex-direction: column; /* Alinea los productos uno debajo del otro */
+    gap: 15px;
+    padding-left: 10px;
+    padding-right: 30px;
+    padding-top: 10px;
+}
+/* Las tarjetas alargadas de los productos */
+.card-producto {
+    display: flex;
+    background-color: rgb(215, 145, 145);
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    align-items: center;
+    gap: 20px;
+}
+.card-producto img {
+    max-width: 100%;
+    height: 150px;
+    object-fit: contain; /* Evita que las fotos de la API se estiren feo */
+}
+.info-producto {
+    display: flex;
+    flex-direction: column; /* Apila el título, precio y botón uno abajo del otro */
+    align-items: flex-start;/* Alinea todo el texto a la izquierda de su propio bloque */
+    text-align: left;       /* Asegura que el texto empiece a la izquierda */
+    gap: 8px;               /* Separación entre título, precio y botón */
+    flex: 1;                /* Hace que el texto ocupe el resto del espacio disponible */
+}
+/* para que el botón no ocupe todo el ancho */
+.btn-agregar {
+    background-color: #27ae60;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+.btn-detalle {
+    background-color: #3227ae;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 5px;
+}
+/* Estilo para la barra de óvalos del dibujo */
+.barra-opciones {
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.ovalo {
+    width: 150px;
+    height: 30px;
+    border: 1px solid #aaa;
+    border-radius: 15px; /* Esto los hace redondeados como óvalos */
+    background-color: #f9f9f9;
+}
+/* Le damos un aspecto moderno al selector de categorías */
+#filtroCategorias {
+    width: 100%;               /* Ocupa todo el ancho de la columna filtro */
+    padding: 10px;
+    margin-top: 10px;          /* Lo separa un poco del cartel "Categorías" */
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: white;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+#filtroCategorias:hover {
+    border-color: #2c3e50;    /* Cambia el borde al pasar el mouse */
+}
+/* El fondo oscuro traslúcido que cubre toda la pantalla */
+.modal {
+    display: none; /* Arranca oculto por defecto */
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.7); 
+    overflow: auto;
+}
+
+/* La cajita blanca del centro donde va la info */
+.modal-contenido {
+    background-color: white; 
+    margin: 10% auto; 
+    padding: 20px; 
+    width: 50%; 
+    font-family: Arial, Helvetica, sans-serif;
+    border-radius: 10px; 
+    position: relative; 
+    max-height: 80vh;
+    overflow: auto;
+}
+
+/* El botón de la X para cerrar */
+.cerrar-modal {
+    position: absolute; 
+    right: 15px; 
+    top: 15px; 
+    color: white;
+    font-size: 20px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif; 
+    width: 35px;
+    height: 35px;
+    background-color: #e40909; 
+    border-radius: 50%;
+    cursor: pointer; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+/* Contenedor del carrito en el encabezado */
+#Carrito-compras {
+    display: flex;
+    flex-direction: column; /* Pone el botón abajo del texto */
+    align-items: flex-end; /* Empuja todo hacia la derecha */
+    gap: 5px; /* Deja un pequeño espacio entre el texto y el botón */
+}
+
+/* Contenedor específico para el modal del carrito */
+.modal-contenido-carrito {
+    background-color: white;
+    margin: 5% auto;
+    padding: 25px;
+    width: 40%; /* Un poquito más angosto que el de detalles */
+    min-width: 320px;
+    border-radius: 10px;
+    position: relative;
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+
+/* Estilo para cada fila de producto dentro del carrito */
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+}
+
+    .item-carrito h4 {
+        margin: 0;
+        font-size: 14px;
+        flex-grow: 1; /*Esto empuja el precio hacia la derecha de todo*/
+        max-width: 60%;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis; /* Corta textos largos con ... */
+    }
+
+/* Sección de totales */
+.resumen-carrito {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 2px solid #333;
+    font-size: 16px;
+    text-align: right;
+}
+
+/* Botón de vaciar */
+.btn-vaciar {
+    background-color: brown;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+    .btn-vaciar:hover {
+        background-color: #c9302c;
+    }
+/* Botón "Ver carrito" del encabezado */
+.btn-encabezado-carrito {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 5px 10px;
+    margin-top: 5px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: bold;
+    transition: background-color 0.2s ease;
+}
+
+    .btn-encabezado-carrito:hover {
+        background-color: #555;
+    }
+/* Estilo para la fotito en miniatura del carrito */
+.img-mini-carrito {
+    width: 40px; /* Ancho chiquito */
+    height: 40px; /* Alto chiquito */
+    object-fit: contain; /* Para que la foto no se deforme ni se recorte */
+    margin-right: 15px; /* Separa la foto del texto */
+}
+
+/* Estilo para el botón del tachito de basura */
+.btn-eliminar-item {
+    background: none; /* Le sacamos el fondo gris */
+    border: none; /* Le sacamos el borde cuadrado */
+    cursor: pointer; /* Manito al pasar por arriba */
+    font-size: 18px; /* Tamaño del emoji */
+    margin-left: 10px; /* Separación del precio */
+    transition: transform 0.2s ease; /* Para que la animación sea suave */
+}
+
+    /* Efecto para que se agrande un poquito al pasarle el mouse */
+    .btn-eliminar-item:hover {
+        transform: scale(1.3);
+    }
