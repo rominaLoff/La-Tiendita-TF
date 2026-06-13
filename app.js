@@ -12,6 +12,7 @@ async function obtenerProductos() {
         console.error("Error al buscar productos: ", error);
         document.getElementById("contenedor-productos").innerHTML = "<p>Hubo un error al cargar los productos. Intente más tarde.</p>";
     }
+    
 }
 
 // Función para dibujar las tarjetas de los productos en el HTML
